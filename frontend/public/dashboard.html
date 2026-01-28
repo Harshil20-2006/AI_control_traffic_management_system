@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SmartCity Traffic AI</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🚦 Live Traffic Control Dashboard</h1>
+    <div class="mode-buttons">
+      <button class="active" data-mode="auto">Auto</button>
+      <button data-mode="semi">Semi-Auto</button>
+      <button data-mode="manual">Manual</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <aside class="controls">
+      <h3>Add New Camera</h3>
+      <input id="cam-name"   placeholder="Junction Name (e.g. Hospital Jn)" required>
+      <input id="cam-url"    placeholder="http://10.9.1.1:8080/video" required>
+      <button onclick="addCamera()">Add Camera</button>
+
+      <h3>Saved Cameras</h3>
+      <div id="camera-list"></div>
+    </aside>
+
+    <main id="grid"></main>
+    <button onclick="startLaptopCam()">Start Laptop Camera</button>
+    <aside class="log-panel">
+      <h3>Activity Log</h3>
+      <div id="log"></div>
+    </aside>
+  </div>
+
+  <!-- Templates -->
+  <template id="list-item">
+    <div class="cam-row">
+      <span class="cam-name"></span>
+      <div class="actions">
+        <button class="view-btn">View Live</button>
+        <button class="edit-btn">Edit</button>
+        <button class="delete-btn">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="grid-card">
+    <div class="camera-card" data-url="">
+      <div class="video-container">
+        <img class="stream" alt="Live Feed">
+        <div class="error-overlay">Cannot connect to camera</div>
+      </div>
+      <div class="camera-footer">
+        <span class="camera-title"></span>
+        <button class="fullscreen-btn">Full Screen</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
